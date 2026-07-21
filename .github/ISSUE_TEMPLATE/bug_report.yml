@@ -1,0 +1,63 @@
+name: Bug report
+description: Report reproducible plugin behavior.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin version
+      placeholder: 1.1.0-beta.1
+    validations:
+      required: true
+  - type: input
+    id: wordpress-version
+    attributes:
+      label: WordPress version
+    validations:
+      required: true
+  - type: input
+    id: php-version
+    attributes:
+      label: PHP version
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Theme, relevant plugins, cache/CDN/WAF/proxy/hosting cache.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: headers
+    attributes:
+      label: Response status and headers
+      description: Remove secrets, cookies, private URLs, IPs, and client data.
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety check
+      options:
+        - label: I removed bypass keys, cookies, private URLs, logs with secrets, and personal data.
+          required: true
+        - label: This is not a security vulnerability report.
+          required: true

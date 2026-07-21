@@ -1,0 +1,41 @@
+name: Release Build
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.1"
+          coverage: none
+          tools: composer
+
+      - name: Validate Composer
+        run: composer validate --strict
+
+      - name: Build release ZIP
+        run: composer build
+
+      - name: Validate release ZIP
+        run: composer validate-release
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nb-private-page-bypass-release
+          path: |
+            dist/*.zip
+            dist/*.sha256
