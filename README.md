@@ -371,17 +371,3 @@ GPL-2.0-or-later. See the plugin header and WordPress `readme.txt` license field
 ## Maintained By
 
 NB Private Page Bypass is maintained as an open-source WordPress engineering project by Northbridge.
-
-## Publish Checklist
-
-Before making the repository public:
-
-- confirm the final GitHub repository owner/name
-- add CI badges only after workflows exist and pass
-- confirm no client domains, real bypass keys, logs, or private URLs are present
-- inspect Git history before push
-- rotate any key used during development
-- enable GitHub Private Vulnerability Reporting
-- test on a clean WordPress installation
-- verify release ZIP contents
-- confirm license consistency across all project files
